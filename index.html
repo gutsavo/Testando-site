@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <title>Roblox Show Control</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">SC</div><div><strong>SHOW CONTROL</strong><small>ROBLOX OPERATIONS</small></div></div>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav class="nav">
+      <button class="nav-item active" data-page="dashboard">▦ Dashboard</button>
+      <button class="nav-item" data-page="show">▶ Show Control</button>
+      <button class="nav-item" data-page="lighting">☼ Lighting Console <i>LX</i></button>
+      <button class="nav-item" data-page="scenery">◇ Scenery Console <i>SC</i></button>
+      <button class="nav-item" data-page="audio">♫ Audio Console <i>AU</i></button>
+      <button class="nav-item" data-page="servers">▤ Servers</button>
+      <button class="nav-item" data-page="admin">⚙ Administration</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="connection"><span class="dot amber"></span><div><b>DEMO MODE</b><small>Roblox não conectado</small></div></div>
+      <small class="version">ARQUITETURA · BOTH / INDEPENDENT / STUDIO</small>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu">☰</button>
+      <div><div class="eyebrow" id="crumb">OVERVIEW</div><h1 id="pageTitle">Dashboard</h1></div>
+      <div class="top-actions"><span class="mode-pill"><span class="dot amber"></span> Demonstração local</span><div class="avatar">SM</div></div>
+    </header>
+
+    <section class="page active" id="page-dashboard">
+      <div class="welcome-row"><div><h2>Central de operação</h2><p>Iluminação, cenografia e áudio com sequências independentes.</p></div><button class="btn btn-primary" data-go-page="show">Abrir Show Control →</button></div>
+      <div class="stat-grid">
+        <article class="stat-card"><span class="stat-label">CUES LX</span><strong id="statLX">03</strong><small>Sequência de iluminação</small></article>
+        <article class="stat-card"><span class="stat-label">CUES SC</span><strong id="statSC">03</strong><small>Sequência de cenografia</small></article>
+        <article class="stat-card"><span class="stat-label">CUES AU</span><strong id="statAU">02</strong><small>Sequência de áudio</small></article>
+        <article class="stat-card"><span class="stat-label">AMBIENTE</span><strong>Both</strong><small>Studio + jogo publicado</small></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel"><div class="panel-heading"><div><span class="eyebrow">OPERATOR CONSOLES</span><h3>Consoles independentes</h3></div></div>
+          <div class="quick-grid">
+            <button class="quick-card" data-go-page="lighting"><span class="quick-icon gold">☼</span><b>Lighting Console</b><small>Fixtures, grupos, presets e efeitos</small><em>ABRIR LX →</em></button>
+            <button class="quick-card" data-go-page="scenery"><span class="quick-icon violet">◇</span><b>Scenery Console</b><small>Objetos, presets do Studio e movimento</small><em>ABRIR SC →</em></button>
+            <button class="quick-card" data-go-page="audio"><span class="quick-icon blue">♫</span><b>Audio Console</b><small>Biblioteca e reprodução de áudio</small><em>ABRIR AU →</em></button>
+          </div>
+        </article>
+        <article class="panel"><div class="panel-heading"><div><span class="eyebrow">RECENT ACTIVITY</span><h3>Atividade</h3></div></div><div id="activityLog" class="log-list"><div class="empty-state">Nenhuma ação nesta sessão.</div></div></article>
+      </div>
+      <div class="notice"><b>Estado desta versão:</b> interface funcional em modo local. Nenhum comando chega ao Roblox ainda. A conexão real será feita por backend seguro + plugin Luau + scripts no jogo.</div>
+    </section>
+
+    <section class="page" id="page-show">
+      <div class="page-intro"><div><span class="eyebrow">STAGE MANAGER · MONITORAMENTO</span><h2>Show Control</h2><p>Visão geral das três sequências. Cada console tem seu próprio GO.</p></div><span class="tag">VISUALIZAÇÃO</span></div>
+      <div class="stat-grid compact-stats">
+        <article class="stat-card"><span class="stat-label">LX · ILUMINAÇÃO</span><strong id="monitorLX">Aguardando</strong><small id="monitorLXNext">Próxima: LX 001</small></article>
+        <article class="stat-card"><span class="stat-label">SC · CENOGRAFIA</span><strong id="monitorSC">Aguardando</strong><small id="monitorSCNext">Próxima: SC 001</small></article>
+        <article class="stat-card"><span class="stat-label">AU · ÁUDIO</span><strong id="monitorAU">Aguardando</strong><small id="monitorAUNext">Próxima: AU 001</small></article>
+        <article class="stat-card"><span class="stat-label">ROBLOX</span><strong class="status-text">Offline</strong><small>Sem conexão nesta versão</small></article>
+      </div>
+      <div class="three-col">
+        <article class="panel monitor-panel"><div class="panel-heading"><div><span class="eyebrow">LX STACK</span><h3>Lighting</h3></div><button class="btn btn-small btn-ghost" data-go-page="lighting">Console</button></div><div id="monitorLXList" class="cue-list"></div></article>
+        <article class="panel monitor-panel"><div class="panel-heading"><div><span class="eyebrow">SC STACK</span><h3>Scenery</h3></div><button class="btn btn-small btn-ghost" data-go-page="scenery">Console</button></div><div id="monitorSCList" class="cue-list"></div></article>
+        <article class="panel monitor-panel"><div class="panel-heading"><div><span class="eyebrow">AU STACK</span><h3>Audio</h3></div><button class="btn btn-small btn-ghost" data-go-page="audio">Console</button></div><div id="monitorAUList" class="cue-list"></div></article>
+      </div>
+      <div class="notice compact">O perfil Stage Manager é somente leitura por padrão. Nesta demonstração, os botões GO ficam nos consoles LX, SC e AU.</div>
+    </section>
+
+    <section class="page" id="page-lighting">
+      <div class="page-intro"><div><span class="eyebrow">LX · LIGHTING CONSOLE</span><h2>Lighting Console</h2><p>Controle individual, grupos e gravação de cues de iluminação.</p></div><button class="btn btn-primary" id="addLX">＋ Nova cue LX</button></div>
+      <div class="two-col">
+        <article class="panel"><div class="panel-heading"><div><span class="eyebrow">FIXTURES & GROUPS</span><h3>Fixtures e grupos</h3></div></div>
+          <div class="group-list">
+            <div class="group-row"><span class="fixture-dot blue"></span><div><b>Palco</b><small>Grupo demonstrativo · 8 fixtures</small></div><span class="tag">LX-G01</span></div>
+            <div class="group-row"><span class="fixture-dot purple"></span><div><b>Laterais</b><small>Grupo demonstrativo · 4 fixtures</small></div><span class="tag">LX-G02</span></div>
+            <div class="group-row"><span class="fixture-dot amber"></span><div><b>Fundo</b><small>Grupo demonstrativo · 6 fixtures</small></div><span class="tag">LX-G03</span></div>
+          </div>
+          <div class="field-grid"><label>Fixture / grupo<select id="lxTarget"><option>Palco</option><option>Laterais</option><option>Fundo</option><option>Fixture individual</option></select></label><label>Cor<input id="lxColor" type="color" value="#3987ff"></label><label>Intensidade <input id="lxIntensity" type="range" min="0" max="100" value="80"></label><label>Fade (segundos)<input id="lxFade" type="number" min="0" step=".1" value="2"></label></div>
+          <button class="btn btn-ghost" id="recordLX">Gravar estado como cue LX</button>
+          <div class="notice compact">Fixtures, endereços e parâmetros reais serão mapeados depois que conhecermos a estrutura das luzes no seu jogo.</div>
+        </article>
+        <article class="panel"><div class="panel-heading"><div><span class="eyebrow">LX CUE STACK</span><h3>Sequência independente</h3></div><span class="tag">LX</span></div><div class="console-transport"><button class="btn btn-primary go-btn" id="goLX">GO LX ▶</button><button class="btn btn-ghost" id="backLX">BACK</button><button class="btn btn-ghost" id="resetLX">RESET</button></div><div class="sequence-state" id="stateLX">Aguardando operador</div><div id="listLX" class="cue-list"></div></article>
+      </div>
+    </section>
+
+    <section class="page" id="page-scenery">
+      <div class="page-intro"><div><span class="eyebrow">SC · SCENERY CONSOLE</span><h2>Scenery Console</h2><p>Selecione objetos, consulte presets cadastrados no Studio e programe movimentos.</p></div><button class="btn btn-primary" id="addSC">＋ Nova cue SC</button></div>
+      <div class="two-col">
+        <article class="panel">
+          <div class="panel-heading"><div><span class="eyebrow">OBJECT BROWSER</span><h3>Objetos de cenário</h3></div><span class="tag">SOURCE: STUDIO</span></div>
+          <div class="tabs"><button class="tab active" data-kind="Cenários">Cenários</button><button class="tab" data-kind="Aéreo">Aéreo</button><button class="tab" data-kind="Chão">Chão</button><button class="tab" data-kind="Lifts">Lifts</button></div>
+          <label class="field-label">Objeto<select id="scObject"><option>Maincurtain</option><option>CenarioPrincipal</option><option>Backdrop</option></select></label>
+          <div class="preset-list" id="presetList">
+            <button class="preset selected" data-preset="Preset A"><b>Preset A</b><small>Posição inicial · cadastrada no Studio</small></button>
+            <button class="preset" data-preset="Preset B"><b>Preset B</b><small>Posição alternativa · cadastrada no Studio</small></button>
+            <button class="preset" data-preset="Preset C"><b>Preset C</b><small>Posição de cena · cadastrada no Studio</small></button>
+          </div>
+          <div class="field-grid"><label>Tempo de movimento (s)<input id="scDuration" type="number" min="0.1" step=".1" value="5"></label><label>Ambiente<select id="scEnvironment"><option>Studio</option><option>Servidor publicado</option><option>Ambos</option></select></label></div>
+          <button class="btn btn-primary" id="goScenery">GO · Mover objeto</button>
+          <div class="notice compact">Os presets são apenas exemplos visuais nesta etapa. A versão conectada vai ler os CFrames/atributos do modelo no Roblox Studio; o site não será a fonte oficial dos presets.</div>
+        </article>
+        <article class="panel"><div class="panel-heading"><div><span class="eyebrow">SC CUE STACK</span><h3>Sequência independente</h3></div><span class="tag">SC</span></div><div class="console-transport"><button class="btn btn-primary go-btn" id="goSC">GO SC ▶</button><button class="btn btn-ghost" id="backSC">BACK</button><button class="btn btn-ghost" id="resetSC">RESET</button></div><div class="sequence-state" id="stateSC">Aguardando operador</div><div id="listSC" class="cue-list"></div></article>
+      </div>
+    </section>
+
+    <section class="page" id="page-audio">
+      <div class="page-intro"><div><span class="eyebrow">AU · AUDIO CONSOLE</span><h2>Audio Console</h2><p>Biblioteca de áudio e sequência independente de reprodução.</p></div><button class="btn btn-primary" id="addAU">＋ Nova cue AU</button></div>
+      <div class="two-col">
+        <article class="panel"><div class="panel-heading"><div><span class="eyebrow">AUDIO LIBRARY</span><h3>Biblioteca</h3></div></div>
+          <label class="field-label">Nome da faixa<input id="audioName" placeholder="Ex.: Abertura"></label>
+          <label class="field-label">Roblox Audio Asset ID<input id="audioId" placeholder="Ex.: 1234567890"></label>
+          <button class="btn btn-ghost" id="addAudio">＋ Adicionar à biblioteca</button>
+          <div id="audioLibrary" class="cue-list"></div>
+          <div class="notice compact">A reprodução real depende de permissões e disponibilidade do asset de áudio no Roblox.</div>
+        </article>
+        <article class="panel"><div class="panel-heading"><div><span class="eyebrow">AU CUE STACK</span><h3>Sequência independente</h3></div><span class="tag">AU</span></div><div class="console-transport"><button class="btn btn-primary go-btn" id="goAU">GO AU ▶</button><button class="btn btn-ghost" id="backAU">BACK</button><button class="btn btn-ghost" id="resetAU">RESET</button></div><div class="sequence-state" id="stateAU">Aguardando operador</div><div id="listAU" class="cue-list"></div></article>
+      </div>
+    </section>
+
+    <section class="page" id="page-servers"><div class="page-intro"><div><span class="eyebrow">DEPLOYMENT</span><h2>Servers</h2><p>Ambiente de operação definido como Studio e jogo publicado.</p></div></div><div class="two-col"><article class="panel"><h3>Roblox Studio</h3><p>Conexão planejada via plugin Luau com autenticação e comandos validados.</p><span class="tag">PLANEJADO</span></article><article class="panel"><h3>Published servers</h3><p>Conexão planejada por backend seguro e roteamento para servidores ativos.</p><span class="tag">PLANEJADO</span></article></div></section>
+    <section class="page" id="page-admin"><div class="page-intro"><div><span class="eyebrow">ACCESS CONTROL</span><h2>Administration</h2><p>Perfis previstos para quatro operadores simultâneos.</p></div></div><div class="panel"><div class="role-grid"><div class="role"><b>Stage Manager</b><small>Show Control · leitura e monitoramento</small></div><div class="role"><b>Lighting Operator</b><small>Lighting Console · LX GO</small></div><div class="role"><b>Scenery Operator</b><small>Scenery Console · SC GO</small></div><div class="role"><b>Audio Operator</b><small>Audio Console · AU GO</small></div></div><div class="notice">Autenticação, permissões e presença em tempo real ainda não estão ativadas.</div></div></section>
+  </main>
+</div>
+
+<dialog id="cueDialog"><form method="dialog" id="cueForm"><div class="panel-heading"><div><span class="eyebrow">CUE PROGRAMMING</span><h3 id="dialogTitle">Nova cue</h3></div><button class="icon-btn" value="cancel">✕</button></div><label class="field-label">Nome da cue<input id="cueName" required maxlength="70" placeholder="Ex.: Abrir cortina"></label><label class="field-label">Descrição<textarea id="cueDescription" rows="3" placeholder="Descreva a ação desta cue"></textarea></label><div class="dialog-actions"><button class="btn btn-ghost" value="cancel">Cancelar</button><button class="btn btn-primary" id="saveCue" value="default">Salvar cue</button></div></form></dialog>
+<div id="toast" class="toast"></div>
+<script src="js/app.js"></script>
+</body></html>
